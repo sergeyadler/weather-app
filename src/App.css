@@ -1,0 +1,166 @@
+/* ====== Контейнер страницы ====== */
+.wrapper{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+
+    background: linear-gradient(45deg, rgba(45,176,224,1) 0%, rgba(96,40,168,1) 100%);
+}
+
+/* ====== Основной блок ====== */
+.main{
+    width:min(1120px, 96vw);
+    background:#2a6bb1;
+    box-shadow:0 12px 50px rgba(0,0,0,.35);
+    border-radius:16px;
+    overflow:hidden;           /* не даём контенту вылезать наружу */
+    padding:16px;              /* небольшой внутренний отступ вокруг bootstrap-контейнера */
+}
+
+/* Сетка Bootstrap внутри .main */
+.container{ padding:0; }
+.row{
+    margin:0;
+    gap:0;
+    border-radius:16px;
+}
+
+/* ====== Левая панель (Info) ====== */
+.info{
+    background: url("./img/polygon.jpg") center/cover no-repeat;
+    background-color:#3a3a3a;          /* подложка, если картинка не загрузится */
+    background-blend-mode:multiply;
+    border:1px solid rgba(0,0,0,.25);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+    min-height:320px;                  /* адекватный минимум вместо фикс. vh */
+    color:#fff;
+}
+
+.info h1{
+    margin:0 0 8px;
+    font-weight:800;
+    line-height:1.1;
+    font-size:clamp(22px, 3.2vw, 32px);   /* адаптивный размер */
+    text-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+.info p{
+    margin:0;
+    color:#e4e4e4;
+    font-weight:600;
+    font-size:clamp(13px, 1.6vw, 16px);
+}
+
+/* ====== Правая панель (Форма + Погода) ====== */
+.form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    border:1px solid #113a65;
+    border-left:none;
+    padding:24px 24px 20px;
+    min-height:320px;
+    max-height:70vh;            /* ограничиваем высоту блока */
+    overflow:auto;              /* скроллим внутри, если данных много */
+    background:rgba(14,48,88,.25);
+    backdrop-filter:saturate(120%) blur(0px);
+}
+
+/* Поле ввода + кнопка — аккуратный ряд с переносами */
+form{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:12px;
+}
+
+/* ====== Поле ввода ====== */
+input[type="text"]{
+    background-color:transparent;
+    border:0;
+    border-bottom:1px solid #ffffff;
+    width:50%;
+    padding:6px 2px 8px;
+    color:#fff;
+    font-weight:400;
+    font-size:16px;
+    outline:none;
+}
+input::-webkit-input-placeholder{ color:#9db7d3; }
+input::-moz-placeholder{ color:#9db7d3; }
+
+/* ====== Кнопка ====== */
+button{
+    border:2px solid #103a65;
+    border-bottom:4px solid #103a65;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    background-color:#235d9c;
+    color:#fff;
+    font-size:15px;
+    line-height:1;
+    outline:none!important;
+    transition:transform .08s ease, border-bottom-width .08s ease, opacity .2s ease;
+    white-space:nowrap;
+}
+button:hover{ border-bottom-width:2px; transform:translateY(1px); }
+button:active{ border-bottom-width:2px; transform:translateY(2px); }
+button:disabled{ opacity:.6; cursor:not-allowed; }
+
+/* ====== Блок с погодой ====== */
+.infoWeath{
+    width:100%;
+    max-width:720px;          /* комфортная ширина строки */
+    color:#fff;
+    font-size:16px;
+    line-height:1.6;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+}
+
+.infoWeath h3{
+    margin:.25rem 0 .5rem;
+    font-size:20px;
+    line-height:1.2;
+}
+
+.infoWeath p{ margin:.25rem 0 .5rem; }
+
+/* Список метрик */
+.infoWeath ul{
+    list-style:none;
+    padding-left:0;
+    margin:.25rem 0 0;
+}
+li{ font-size:15px; }
+
+/* Ошибки */
+.error{
+    color:#041f3c;
+    font-weight:700;
+    background:#cfe8ff;
+    border-left:4px solid #103a65;
+    padding:10px 12px;
+    border-radius:6px;
+}
+
+/* ====== Адаптив ====== */
+@media (max-width: 992px){
+    .main{ padding:12px; }
+    .form{ max-height:none; }       /* на мобильных растягиваемся по контенту */
+    .info{ min-height:220px; padding:20px; }
+}
+@media (max-width: 576px){
+    .wrapper{ padding:12px; }
+    .info h1{ font-size:22px; }
+    .info p{ font-size:13px; }
+    .infoWeath{ font-size:15px; }
+    li{ font-size:14px; }
+}
